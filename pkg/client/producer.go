@@ -28,14 +28,13 @@ type Message struct {
 	MessageResult  *MessageResult
 }
 
-// MessageResult contains the outcome of a message produce operation.
+
 type MessageResult struct {
 	Offset int   // Kafka offset where the message was stored (-1 if Error is non-nil)
 	Error  error // Non-nil if the produce operation failed
 }
 
-// pendingRequests holds ProduceRequests that are waiting for a response,
-// keyed by correlation ID. Safe for concurrent access.
+
 type pendingRequests struct {
 	pendings map[uint32]*protocol.ProduceRequest
 	mu       sync.Mutex
@@ -88,8 +87,7 @@ func NewProducer(ctx context.Context, addr string, opts ...ProducerOpt) (*Produc
 	return p, nil
 }
 
-// WithBatch enables message batching. Batches are flushed when the
-// batchSize or timeout is reached, whichever occurs first
+
 func WithBatch(batchSize int, timeout time.Duration) ProducerOpt {
 	return func(p *ProducerClient) error {
 		chanSize := 1000
@@ -333,9 +331,7 @@ func convertMsgsToProduceRequest(msgs []*Message) *protocol.ProduceRequest {
 	return req
 }
 
-// Results return a read-only channel of produced messages.
-// Each messaage includes the original data with its MessageResult.
-// If the channel is not consumed than the results are dropped silently.
+
 func (p *ProducerClient) Results() <-chan *Message {
 	return p.resChan
 }
