@@ -13,7 +13,7 @@ import (
 	"github.com/shuv0id/strim/internal/partition"
 )
 
-// ConsumerConfig holds consumer-specific configuration
+
 type ConsumerConfig struct {
 	Topic          string
 	PartitionIndex int
@@ -21,7 +21,7 @@ type ConsumerConfig struct {
 	MaxBytes       uint64
 }
 
-// ConsumerClient represents a Kafka-like consumer for reading messages
+
 type ConsumerClient struct {
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -29,13 +29,13 @@ type ConsumerClient struct {
 	config ConsumerConfig
 }
 
-// FetchResult contains the result of a fetch operation
+
 type FetchResult struct {
 	Messages []*partition.Message
 	Error    error
 }
 
-// NewConsumer creates a new consumer client
+
 func NewConsumer(ctx context.Context, addr string, cfg ConsumerConfig) (*ConsumerClient, error) {
 	ctx, cancel := context.WithCancel(ctx)
 
@@ -53,7 +53,7 @@ func NewConsumer(ctx context.Context, addr string, cfg ConsumerConfig) (*Consume
 	}, nil
 }
 
-// FetchMessages fetches messages from a topic partition starting at the specified offset
+
 func (c *ConsumerClient) FetchMessages(offset uint64, maxBytes uint64) (*FetchResult, error) {
 	// Create fetch request (for now, using a simple format)
 	// In a real implementation, you'd use proper protocol buffers or similar
